@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Island Studio — Size, Shape & Position</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <!-- Left / Top Live Phone Preview -->
+    <aside class="preview-pane">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="status-bar">
+          <span class="status-time" id="statusTime">2:20</span>
+          <div class="status-icons-left">
+            <span class="dot-pill"></span>
+            <span class="status-glyph" title="WhatsApp">●</span>
+            <span class="status-glyph" title="Call">◌</span>
+          </div>
+          <div class="status-icons-right">
+            <span>5G</span>
+            <span>▮▮▮</span>
+            <span class="battery-pill" id="statusBattery">56</span>
+          </div>
+        </div>
+
+        <!-- Live Dynamic Island -->
+        <div class="island-anchor" id="islandAnchor">
+          <div class="dynamic-island compact" id="dynamicIsland" data-state="music" role="button" tabindex="0" aria-label="Dynamic Island">
+            <!-- Compact State -->
+            <div class="island-compact-content" id="islandCompact">
+              <div class="compact-left" id="compactLeft">
+                <div class="album-thumb"></div>
+              </div>
+              <div class="compact-center" id="compactCenter">
+                <span class="compact-label" id="compactLabel">12:00</span>
+              </div>
+              <div class="compact-right" id="compactRight">
+                <div class="eq-bars" id="compactEq">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expanded Card State -->
+            <div class="island-expanded-content" id="islandExpanded">
+              <div class="exp-header">
+                <div class="exp-album-art" id="expArt"></div>
+                <div class="exp-meta">
+                  <div class="exp-title" id="expTitle">Midnight Drive</div>
+                  <div class="exp-subtitle" id="expSubtitle">Nothing OS • Spotify</div>
+                </div>
+                <div class="eq-bars large" id="expEq">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="exp-progress" id="expProgressWrap">
+                <span class="time-sm">1:12</span>
+                <div class="progress-track"><div class="progress-fill" id="expProgressFill"></div></div>
+                <span class="time-sm">3:24</span>
+              </div>
+
+              <div class="exp-controls" id="expControls">
+                <button class="icon-btn" id="btnPrev" title="Previous">⏮</button>
+                <button class="icon-btn primary" id="btnPlayPause" title="Play/Pause">⏸</button>
+                <button class="icon-btn" id="btnNext" title="Next">⏭</button>
+                <button class="icon-btn" id="btnActionExtra" title="Action">♡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notch Overlay Visual Indicator (when Position mode active) -->
+        <div class="notch-overlay" id="notchOverlay" title="Camera / Notch Area"></div>
+
+        <!-- Screen Wallpaper / Center Info -->
+        <div class="phone-home">
+          <div class="glyph-ring" id="glyphRing">
+            <div class="glyph-arc arc-top"></div>
+            <div class="glyph-arc arc-left"></div>
+            <div class="glyph-arc arc-right"></div>
+            <div class="glyph-arc arc-bottom"></div>
+            <div class="home-clock" id="homeClock">02:20</div>
+            <div class="home-sub" id="homeSub">Tap island to expand</div>
+          </div>
+
+          <div class="state-switcher">
+            <button class="state-chip" data-preview="clock">Clock</button>
+            <button class="state-chip active" data-preview="music">Music</button>
+            <button class="state-chip" data-preview="message">Message</button>
+            <button class="state-chip" data-preview="timer">Timer</button>
+            <button class="state-chip" data-preview="call">Call</button>
+            <button class="state-chip" data-preview="charging">Charge</button>
+          </div>
+
+          <div class="quick-toggles">
+            <button class="toggle-chip" id="toggleExpand">Expand Card</button>
+            <button class="toggle-chip" id="toggleGlyph">Glyph Sync</button>
+            <button class="toggle-chip" id="toggleNothing">Dot-Matrix</button>
+            <button class="toggle-chip" id="toggleTheme">Light Mode</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Control Panel (Matches Screenshot Settings) -->
+    <main class="controls-pane">
+      <header class="panel-header">
+        <div class="brand">
+          <span class="brand-pill"></span>
+          <h1>Dynamic Island</h1>
+        </div>
+        <button class="reset-btn" id="btnReset" title="Reset defaults">↺ Reset</button>
+      </header>
+
+      <!-- Main Mode Tabs -->
+      <nav class="top-tabs" role="tablist">
+        <button class="top-tab active" data-screen="sizeShape">Size and shape</button>
+        <button class="top-tab" data-screen="positionSize">Position and size</button>
+        <button class="top-tab" data-screen="features">Features</button>
+      </nav>
+
+      <!-- Screen 1: Size and shape (matches 113421.png) -->
+      <section class="settings-screen active" id="screen-sizeShape">
+        <h2 class="screen-title">Size and shape</h2>
+
+        <div class="live-preview-card">
+          <div class="lp-label">Live preview</div>
+          <div class="lp-stage">
+            <div class="lp-island" id="lpIsland">
+              <div class="lp-thumb" id="lpThumb"></div>
+              <div class="lp-mid" id="lpMid"></div>
+              <div class="lp-eq" id="lpEq">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="lp-tabs">
+            <button class="lp-tab" data-preview="clock">Clock</button>
+            <button class="lp-tab active" data-preview="music">Music</button>
+            <button class="lp-tab" data-preview="message">Message</button>
+            <button class="lp-tab" data-preview="timer">Timer</button>
+          </div>
+        </div>
+
+        <div class="seg-tabs">
+          <button class="seg-tab active" data-target="capsule">Capsule</button>
+          <button class="seg-tab" data-target="card">Card</button>
+        </div>
+
+        <p class="helper-note">Base size and position are set in <strong>Position and size</strong>.</p>
+
+        <!-- Capsule Extra Adjustments -->
+        <div class="card-group" id="group-capsule">
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico purple">≡</span>
+                <span>Extra height</span>
+              </div>
+              <span class="val-badge" id="valExtraHeight">+0 dp</span>
+            </div>
+            <input type="range" id="extraHeight" min="-10" max="30" step="1" value="0" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico blue">⇄</span>
+                <span>Extra width</span>
+              </div>
+              <span class="val-badge" id="valExtraWidth">+25 dp</span>
+            </div>
+            <input type="range" id="extraWidth" min="-20" max="120" step="1" value="25" />
+          </div>
+        </div>
+
+        <!-- Card Extra Adjustments -->
+        <div class="card-group hidden" id="group-card">
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico purple">↕</span>
+                <span>Expanded card height</span>
+              </div>
+              <span class="val-badge" id="valCardHeight">168 dp</span>
+            </div>
+            <input type="range" id="cardHeight" min="110" max="240" step="2" value="168" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico blue">↔</span>
+                <span>Expanded card width</span>
+              </div>
+              <span class="val-badge" id="valCardWidth">320 dp</span>
+            </div>
+            <input type="range" id="cardWidth" min="220" max="360" step="2" value="320" />
+          </div>
+        </div>
+
+        <h3 class="section-label">Rounded corners</h3>
+        <div class="seg-tabs">
+          <button class="seg-tab" data-radius-mode="auto">Automatic</button>
+          <button class="seg-tab active" data-radius-mode="custom">Custom radius</button>
+        </div>
+
+        <div class="card-group" id="group-radius">
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico violet">◰</span>
+                <span>Corner radius</span>
+              </div>
+              <span class="val-badge" id="valCornerRadius">45 dp</span>
+            </div>
+            <input type="range" id="cornerRadius" min="4" max="60" step="1" value="45" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Position and size (matches 113420.png) -->
+      <section class="settings-screen" id="screen-positionSize">
+        <h2 class="screen-title">Position and size</h2>
+
+        <h3 class="section-label">Position</h3>
+        <div class="card-group">
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico blue">⇄</span>
+                <span>Horizontal</span>
+                <span class="sub-tag" id="horizLabel">Center</span>
+              </div>
+              <span class="val-badge" id="valHoriz">0 dp</span>
+            </div>
+            <div class="stepper-slider">
+              <button class="step-btn" data-step="horizOffset" data-delta="-1">−</button>
+              <input type="range" id="horizOffset" min="-120" max="120" step="1" value="0" />
+              <button class="step-btn" data-step="horizOffset" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico indigo">⇅</span>
+                <span>Top offset</span>
+              </div>
+              <span class="val-badge" id="valTopOffset">10.3 dp</span>
+            </div>
+            <div class="stepper-slider">
+              <button class="step-btn" data-step="topOffset" data-delta="-0.5">−</button>
+              <input type="range" id="topOffset" min="0" max="60" step="0.1" value="10.3" />
+              <button class="step-btn" data-step="topOffset" data-delta="0.5">+</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="switch-row">
+            <div class="switch-info">
+              <span class="ico cyan">💧</span>
+              <div>
+                <div class="switch-title">Like a notch</div>
+                <div class="switch-desc">For a waterdrop camera: the island sits against the top of the screen and covers the notch.</div>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="notchMode" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <h3 class="section-label">Size</h3>
+        <div class="card-group">
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico purple">▭</span>
+                <span>Width</span>
+              </div>
+              <span class="val-badge" id="valBaseWidth">69 dp</span>
+            </div>
+            <div class="stepper-slider">
+              <button class="step-btn" data-step="baseWidth" data-delta="-1">−</button>
+              <input type="range" id="baseWidth" min="50" max="220" step="1" value="69" />
+              <button class="step-btn" data-step="baseWidth" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <div class="slider-title">
+                <span class="ico red">↕</span>
+                <span>Height</span>
+              </div>
+              <span class="val-badge" id="valBaseHeight">28.2 dp</span>
+            </div>
+            <div class="stepper-slider">
+              <button class="step-btn" data-step="baseHeight" data-delta="-0.5">−</button>
+              <input type="range" id="baseHeight" min="20" max="64" step="0.2" value="28.2" />
+              <button class="step-btn" data-step="baseHeight" data-delta="0.5">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-bar">
+          <button class="save-btn" id="btnSave">✓ Save</button>
+          <span class="save-status" id="saveStatus">Saved to localStorage</span>
+        </div>
+      </section>
+
+      <!-- Screen 3: Complete Features Hub -->
+      <section class="settings-screen" id="screen-features">
+        <h2 class="screen-title">Features Hub</h2>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4>1. Music & Audio</h4>
+            <p>Play/pause, waveform, equalizer, album art & Spotify/YouTube Music preview.</p>
+            <button class="mini-btn" data-trigger="music">Launch Music</button>
+          </div>
+          <div class="feature-card">
+            <h4>2. Calls & Comms</h4>
+            <p>Incoming call alert, answer/decline, timer & WhatsApp call style.</p>
+            <button class="mini-btn" data-trigger="call">Simulate Call</button>
+          </div>
+          <div class="feature-card">
+            <h4>3. Charging & Battery</h4>
+            <p>Fast charging bolt, percentage (56%), speed & battery alert.</p>
+            <button class="mini-btn" data-trigger="charging">Show Charging</button>
+          </div>
+          <div class="feature-card">
+            <h4>4. Notifications & OTP</h4>
+            <p>WhatsApp, Instagram, Snapchat previews & one-tap OTP copy.</p>
+            <button class="mini-btn" data-trigger="message">Show Message</button>
+          </div>
+          <div class="feature-card">
+            <h4>5. Live Activities</h4>
+            <p>Timer countdown, cricket score, delivery ETA & stopwatch.</p>
+            <button class="mini-btn" data-trigger="timer">Start Timer</button>
+          </div>
+          <div class="feature-card">
+            <h4>6. Nothing OS Special</h4>
+            <p>Monochrome dot-matrix font, AMOLED black & Glyph ring sync.</p>
+            <button class="mini-btn" id="btnGlyphQuick">Toggle Glyph</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
